@@ -31,12 +31,27 @@ export class Carrito {
   }
 
   actualizarCantidad(id, cantidad) {
-    // Funcionalidad pendiente de implementación.
+    const indice = this.#productos.findIndex(
+      producto => producto.id === id
+    );
+
+    if (indice === -1) {
+      throw new Error('Producto no encontrado');
+    }
+
+    this.#productos[indice].cantidad = cantidad;
   }
 
   eliminarProducto(id) {
-    // Funcionalidad pendiente de implementación.
+    const indice = this.#productos.findIndex(
+      producto => producto.id === id
+    );
+
+    if (indice === -1) {
+      throw new Error('Producto no encontrado');
+    }
+
+    this.#productos.splice(indice, 1);
   }
 
 }
-
