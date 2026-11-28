@@ -104,4 +104,60 @@ describe('Carrito de compras', () => {
     expect(carrito.calcularTotal(100)).toBe(0);
   });
 
+
+  it('CP-10: actualizar cantidad de un producto', () => {
+    const carrito = new Carrito();
+
+    carrito.agregarProducto({
+      id: 1,
+      nombre: 'Teclado',
+      precio: 25,
+      cantidad: 2
+    });
+
+    carrito.actualizarCantidad(1, 4);
+
+    expect(carrito.obtenerProductos()[0].cantidad).toBe(4);
+    expect(carrito.calcularSubtotal()).toBe(100);
+  });
+
+  it('CP-11: eliminar un producto existente', () => {
+    const carrito = new Carrito();
+
+    carrito.agregarProducto({
+      id: 1,
+      nombre: 'Teclado',
+      precio: 25,
+      cantidad: 2
+    });
+
+    carrito.agregarProducto({
+      id: 2,
+      nombre: 'Mouse',
+      precio: 15,
+      cantidad: 2
+    });
+
+    carrito.eliminarProducto(1);
+
+    expect(carrito.obtenerProductos()).toEqual([
+      {
+        id: 2,
+        nombre: 'Mouse',
+        precio: 15,
+        cantidad: 2
+      }
+    ]);
+
+    expect(carrito.calcularTotal()).toBe(30);
+  });
+
+  it('CP-12: eliminar un producto inexistente', () => {
+    const carrito = new Carrito();
+
+    expect(() => {
+      carrito.eliminarProducto(99);
+    }).toThrow('Producto no encontrado');
+  });
+
 });

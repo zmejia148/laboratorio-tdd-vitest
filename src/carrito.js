@@ -30,5 +30,13 @@ export class Carrito {
     return subtotal - valorDescuento;
   }
 
+  actualizarCantidad(id, cantidad) {
+    // Funcionalidad pendiente de implementación.
+  }
+
+  eliminarProducto(id) {
+    // Funcionalidad pendiente de implementación.
+  }
+
 }
 
