@@ -305,3 +305,178 @@ y los cálculos asociados.
 La refactorización permitió centralizar la
 lógica repetida sin alterar los comportamientos
 verificados por las pruebas automatizadas.
+
+## 4. Ciclo TDD 4: Validaciones de entradas
+
+### Requisitos asociados
+
+- RF-01: Agregar productos al carrito.
+- RF-03: Aplicar descuentos válidos.
+- RF-04: Actualizar cantidades de productos.
+- RF-05: Rechazar entradas inválidas mediante
+  errores descriptivos.
+
+### Casos de prueba incorporados
+
+| ID | Escenario | Resultado esperado |
+| CP-02 | Agregar dos productos | Dos productos registrados |
+| CP-03 | Cantidad igual a 1 | Producto agregado |
+| CP-13 | Precio negativo | RangeError |
+| CP-14 | Cantidad igual a 0 | RangeError |
+| CP-15 | Cantidad negativa | RangeError |
+| CP-16 | Descuento superior a 100 % | RangeError |
+| CP-17 | Descuento negativo | RangeError |
+| CP-18 | Precio no numérico | TypeError |
+| CP-19 | Cantidad decimal | RangeError |
+| CP-20 | Descuento no numérico | TypeError |
+| CP-21 | Actualizar cantidad inválida | RangeError y estado conservado |
+| CP-22 | Actualizar producto inexistente | Error descriptivo |
+| CP-23 | Precio infinito | TypeError |
+| CP-24 | Descuento NaN | TypeError |
+
+### Etapa RED
+
+Se incorporaron 14 casos de prueba adicionales,
+alcanzando un total de 24 pruebas automatizadas.
+
+La ejecución inicial identificó 11 pruebas
+fallidas relacionadas con la ausencia de
+validaciones de precios, cantidades y descuentos.
+
+Los casos CP-02, CP-03 y CP-22 aprobaron porque
+sus comportamientos ya estaban implementados.
+
+- Pruebas ejecutadas: 24
+- Pruebas aprobadas: 13
+- Pruebas fallidas: 11
+- Duración observada: 371 ms
+- Evidencia: evidencias/ciclo4-red.txt
+- Commit: bbb55b3
+
+### Etapa GREEN
+
+Se implementaron las validaciones necesarias
+para rechazar entradas incorrectas.
+
+Se utilizaron Number.isFinite() y
+Number.isInteger() para comprobar los valores
+numéricos y las cantidades enteras.
+
+Se establecieron las siguientes reglas:
+
+- Precio: número finito mayor o igual a cero.
+- Cantidad: número entero positivo.
+- Descuento: número finito entre 0 y 100.
+- TypeError: valores no numéricos o no finitos.
+- RangeError: valores fuera de los límites
+  establecidos.
+
+Las validaciones se ejecutan antes de modificar
+el estado del carrito.
+
+- Pruebas ejecutadas: 24
+- Pruebas aprobadas: 24
+- Pruebas fallidas: 0
+- Duración observada: 271 ms
+- Evidencia: evidencias/ciclo4-green.txt
+- Commit: eb51774
+
+### Etapa REFACTOR
+
+Se identificó duplicación de código en las
+validaciones de cantidad.
+
+Se aplicó la técnica Extract Method mediante
+la creación de los siguientes métodos privados:
+
+- #validarPrecio(precio)
+- #validarCantidad(cantidad)
+- #validarDescuento(descuento)
+
+La refactorización permitió separar las reglas
+de validación de las operaciones principales
+del carrito.
+
+Se ejecutaron nuevamente las 24 pruebas sin
+modificar los casos existentes.
+
+- Pruebas ejecutadas: 24
+- Pruebas aprobadas: 24
+- Pruebas fallidas: 0
+- Duración observada: 240 ms
+- Evidencia: evidencias/ciclo4-refactor.txt
+- Commit: 6a93830
+
+### Decisiones de arquitectura
+
+Se aplicaron los principios de encapsulamiento,
+DRY y separación de responsabilidades.
+
+Las validaciones se centralizaron en métodos
+privados para facilitar el mantenimiento y
+evitar inconsistencias entre operaciones.
+
+Se estableció una diferenciación entre errores
+de tipo y errores de rango.
+
+### Limitaciones identificadas
+
+- No se ha definido una política para IDs
+  duplicados.
+- No se validan explícitamente los nombres
+  ni los identificadores de los productos.
+- El arreglo interno y sus objetos todavía
+  pueden modificarse mediante referencias.
+- No se ha definido una política de redondeo
+  monetario.
+- La cobertura de código todavía debe medirse.
+- Los tiempos registrados no constituyen una
+  evaluación formal de rendimiento.
+
+### Aprendizaje del ciclo
+
+Las pruebas negativas permitieron identificar
+comportamientos incorrectos que no eran visibles
+al evaluar únicamente escenarios exitosos.
+
+La implementación de validaciones antes de
+modificar el estado del carrito contribuye
+a preservar la integridad de los datos.
+
+La refactorización demostró que es posible
+mejorar la estructura interna del código
+sin alterar los comportamientos evaluados.
+
+## 5. Resultados consolidados de los ciclos TDD
+
+| Ciclo | Etapa | Aprobadas | Fallidas | Commit |
+| 1 | RED | 0 | 1 | 367dd7a |
+| 1 | GREEN | 1 | 0 | 716b0ac |
+| 1 | REFACTOR | 1 | 0 | c0ac1d9 |
+| 2 | RED | 1 | 6 | 8c2d86f |
+| 2 | GREEN | 7 | 0 | 0118b62 |
+| 2 | REFACTOR | 7 | 0 | 43832a2 |
+| 3 | RED | 7 | 3 | d7d07c5 |
+| 3 | GREEN | 10 | 0 | af481bb |
+| 3 | REFACTOR | 10 | 0 | b38ae50 |
+| 4 | RED | 13 | 11 | bbb55b3 |
+| 4 | GREEN | 24 | 0 | eb51774 |
+| 4 | REFACTOR | 24 | 0 | 6a93830 |
+
+### Resultado general
+
+- Ciclos TDD completados: 4.
+- Etapas RED-GREEN-REFACTOR completadas: 12.
+- Evidencias de ejecución registradas: 12.
+- Casos de prueba automatizados: 24.
+- Pruebas aprobadas: 24.
+- Pruebas fallidas: 0.
+- Tasa de aprobación: 100 %.
+
+Los resultados evidencian la aplicación
+incremental de TDD, la detección temprana
+de defectos y la conservación de los
+comportamientos evaluados mediante pruebas
+de regresión.
+
+
