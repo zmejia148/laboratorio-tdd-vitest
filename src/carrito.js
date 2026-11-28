@@ -1,16 +1,18 @@
 
 export class Carrito {
 
+  #productos;
+
   constructor() {
-    this.productos = [];
+    this.#productos = [];
   }
 
   agregarProducto(producto) {
-    this.productos.push(producto);
+    this.#productos.push(producto);
   }
 
   obtenerProductos() {
-    return this.productos;
+    return this.#productos;
   }
 
 }
