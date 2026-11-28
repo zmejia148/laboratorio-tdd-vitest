@@ -329,4 +329,101 @@ describe('Carrito de compras', () => {
     }).toThrow(TypeError);
   });
 
+
+  it('CP-25: rechazar cantidad no numérica', () => {
+    const carrito = new Carrito();
+
+    expect(() => {
+      carrito.agregarProducto({
+        id: 1,
+        nombre: 'Teclado',
+        precio: 25,
+        cantidad: 'dos'
+      });
+    }).toThrow(TypeError);
+
+    expect(carrito.obtenerProductos()).toHaveLength(0);
+  });
+
+  it('CP-26: rechazar cantidad infinita', () => {
+    const carrito = new Carrito();
+
+    expect(() => {
+      carrito.agregarProducto({
+        id: 1,
+        nombre: 'Teclado',
+        precio: 25,
+        cantidad: Infinity
+      });
+    }).toThrow(TypeError);
+  });
+
+  it('CP-27: rechazar actualización con cantidad NaN', () => {
+    const carrito = new Carrito();
+
+    carrito.agregarProducto({
+      id: 1,
+      nombre: 'Teclado',
+      precio: 25,
+      cantidad: 2
+    });
+
+    expect(() => {
+      carrito.actualizarCantidad(1, NaN);
+    }).toThrow(TypeError);
+
+    expect(carrito.obtenerProductos()[0].cantidad).toBe(2);
+    expect(carrito.calcularTotal()).toBe(50);
+  });
+
+  it('CP-28: aceptar producto con precio igual a cero', () => {
+    const carrito = new Carrito();
+
+    carrito.agregarProducto({
+      id: 1,
+      nombre: 'Producto promocional',
+      precio: 0,
+      cantidad: 1
+    });
+
+    expect(carrito.obtenerProductos()).toHaveLength(1);
+    expect(carrito.calcularTotal()).toBe(0);
+  });
+
+  it('CP-29: aplicar descuento decimal válido', () => {
+    const carrito = new Carrito();
+
+    carrito.agregarProducto({
+      id: 1,
+      nombre: 'Monitor',
+      precio: 100,
+      cantidad: 2
+    });
+
+    expect(carrito.calcularTotal(12.5)).toBe(175);
+  });
+
+  it('CP-30: conservar el carrito después de rechazar un producto', () => {
+    const carrito = new Carrito();
+
+    carrito.agregarProducto({
+      id: 1,
+      nombre: 'Teclado',
+      precio: 25,
+      cantidad: 2
+    });
+
+    expect(() => {
+      carrito.agregarProducto({
+        id: 2,
+        nombre: 'Mouse',
+        precio: -15,
+        cantidad: 1
+      });
+    }).toThrow(RangeError);
+
+    expect(carrito.obtenerProductos()).toHaveLength(1);
+    expect(carrito.calcularTotal()).toBe(50);
+  });
+
 });

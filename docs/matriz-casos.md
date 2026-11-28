@@ -52,6 +52,12 @@ de los requisitos funcionales.
 | CP-22 | RF-04 | Actualizar producto inexistente | Error descriptivo | Inválido |
 | CP-23 | RF-05 | Precio infinito | TypeError | Inválido |
 | CP-24 | RF-05 | Descuento NaN | TypeError | Inválido |
+| CP-25 | RF-05 | Cantidad no numérica | TypeError y carrito vacío | Inválido |
+| CP-26 | RF-05 | Cantidad infinita | TypeError | Inválido |
+| CP-27 | RF-04, RF-05 | Actualizar cantidad con NaN | TypeError y estado conservado | Inválido |
+| CP-28 | RF-01, RF-02 | Precio igual a cero | Producto agregado y total igual a 0 | Límite |
+| CP-29 | RF-03 | Descuento decimal de 12.5 % | Total igual a 175 | Normal |
+| CP-30 | RF-01, RF-05 | Agregar producto inválido a carrito existente | RangeError y estado conservado | Inválido |
 
 
 ## 4. Técnicas de diseño
