@@ -160,4 +160,173 @@ describe('Carrito de compras', () => {
     }).toThrow('Producto no encontrado');
   });
 
+
+  it('CP-02: agregar dos productos', () => {
+    const carrito = new Carrito();
+
+    carrito.agregarProducto({
+      id: 1,
+      nombre: 'Teclado',
+      precio: 25,
+      cantidad: 2
+    });
+
+    carrito.agregarProducto({
+      id: 2,
+      nombre: 'Mouse',
+      precio: 15,
+      cantidad: 1
+    });
+
+    expect(carrito.obtenerProductos()).toHaveLength(2);
+  });
+
+  it('CP-03: agregar producto con cantidad igual a 1', () => {
+    const carrito = new Carrito();
+
+    carrito.agregarProducto({
+      id: 1,
+      nombre: 'Teclado',
+      precio: 25,
+      cantidad: 1
+    });
+
+    expect(carrito.obtenerProductos()[0].cantidad).toBe(1);
+  });
+
+  it('CP-13: rechazar precio negativo', () => {
+    const carrito = new Carrito();
+
+    expect(() => {
+      carrito.agregarProducto({
+        id: 1,
+        nombre: 'Teclado',
+        precio: -25,
+        cantidad: 2
+      });
+    }).toThrow(RangeError);
+  });
+
+  it('CP-14: rechazar cantidad igual a 0', () => {
+    const carrito = new Carrito();
+
+    expect(() => {
+      carrito.agregarProducto({
+        id: 1,
+        nombre: 'Teclado',
+        precio: 25,
+        cantidad: 0
+      });
+    }).toThrow(RangeError);
+  });
+
+  it('CP-15: rechazar cantidad negativa', () => {
+    const carrito = new Carrito();
+
+    expect(() => {
+      carrito.agregarProducto({
+        id: 1,
+        nombre: 'Teclado',
+        precio: 25,
+        cantidad: -2
+      });
+    }).toThrow(RangeError);
+  });
+
+  it('CP-16: rechazar descuento superior al 100 %', () => {
+    const carrito = new Carrito();
+
+    expect(() => {
+      carrito.calcularTotal(101);
+    }).toThrow(RangeError);
+  });
+
+  it('CP-17: rechazar descuento negativo', () => {
+    const carrito = new Carrito();
+
+    expect(() => {
+      carrito.calcularTotal(-1);
+    }).toThrow(RangeError);
+  });
+
+  it('CP-18: rechazar precio no numérico', () => {
+    const carrito = new Carrito();
+
+    expect(() => {
+      carrito.agregarProducto({
+        id: 1,
+        nombre: 'Teclado',
+        precio: 'veinticinco',
+        cantidad: 2
+      });
+    }).toThrow(TypeError);
+  });
+
+  it('CP-19: rechazar cantidad decimal', () => {
+    const carrito = new Carrito();
+
+    expect(() => {
+      carrito.agregarProducto({
+        id: 1,
+        nombre: 'Teclado',
+        precio: 25,
+        cantidad: 1.5
+      });
+    }).toThrow(RangeError);
+  });
+
+  it('CP-20: rechazar descuento no numérico', () => {
+    const carrito = new Carrito();
+
+    expect(() => {
+      carrito.calcularTotal('diez');
+    }).toThrow(TypeError);
+  });
+
+  it('CP-21: rechazar actualización con cantidad inválida', () => {
+    const carrito = new Carrito();
+
+    carrito.agregarProducto({
+      id: 1,
+      nombre: 'Teclado',
+      precio: 25,
+      cantidad: 2
+    });
+
+    expect(() => {
+      carrito.actualizarCantidad(1, 0);
+    }).toThrow(RangeError);
+
+    expect(carrito.obtenerProductos()[0].cantidad).toBe(2);
+  });
+
+  it('CP-22: rechazar actualización de producto inexistente', () => {
+    const carrito = new Carrito();
+
+    expect(() => {
+      carrito.actualizarCantidad(99, 2);
+    }).toThrow('Producto no encontrado');
+  });
+
+  it('CP-23: rechazar precio infinito', () => {
+    const carrito = new Carrito();
+
+    expect(() => {
+      carrito.agregarProducto({
+        id: 1,
+        nombre: 'Teclado',
+        precio: Infinity,
+        cantidad: 2
+      });
+    }).toThrow(TypeError);
+  });
+
+  it('CP-24: rechazar descuento NaN', () => {
+    const carrito = new Carrito();
+
+    expect(() => {
+      carrito.calcularTotal(NaN);
+    }).toThrow(TypeError);
+  });
+
 });

@@ -48,6 +48,11 @@ de los requisitos funcionales.
 | CP-18 | RF-05 | Precio no numérico | TypeError | Inválido |
 | CP-19 | RF-05 | Cantidad decimal | RangeError | Inválido |
 | CP-20 | RF-05 | Descuento no numérico | TypeError | Inválido |
+| CP-21 | RF-04, RF-05 | Actualizar cantidad a 0 | RangeError y cantidad original conservada | Inválido |
+| CP-22 | RF-04 | Actualizar producto inexistente | Error descriptivo | Inválido |
+| CP-23 | RF-05 | Precio infinito | TypeError | Inválido |
+| CP-24 | RF-05 | Descuento NaN | TypeError | Inválido |
+
 
 ## 4. Técnicas de diseño
 
