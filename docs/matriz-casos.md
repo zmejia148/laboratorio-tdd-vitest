@@ -112,3 +112,48 @@ ciclos RED-GREEN-REFACTOR de TDD.
 
 Los resultados y evidencias se registrarán
 durante el desarrollo.
+
+## Resultados finales de ejecución
+
+Los 30 casos de prueba definidos en la matriz
+fueron automatizados mediante Vitest.
+
+| Requisito | Casos de prueba asociados | Estado |
+| RF-01 | CP-01, CP-02, CP-03, CP-28, CP-30 | Aprobado |
+| RF-02 | CP-04, CP-05, CP-06, CP-28 | Aprobado |
+| RF-03 | CP-07, CP-08, CP-09, CP-29 | Aprobado |
+| RF-04 | CP-10, CP-11, CP-12, CP-21, CP-22, CP-27 | Aprobado |
+| RF-05 | CP-13 al CP-21, CP-23 al CP-27, CP-30 | Aprobado |
+
+### Resumen de ejecución
+
+- Casos diseñados: 30.
+- Casos automatizados: 30.
+- Casos ejecutados: 30.
+- Casos aprobados: 30.
+- Casos fallidos: 0.
+- Casos pendientes: 0.
+- Tasa de aprobación: 100 %.
+
+### Cobertura final
+
+- Sentencias: 100 %.
+- Ramas: 100 %.
+- Funciones: 100 %.
+- Líneas: 100 %.
+
+### Evidencias de verificación
+
+- evidencias/pruebas-finales.txt
+- evidencias/cobertura-final.txt
+- evidencias/cobertura-final.json
+
+Commit de referencia: a1a7258.
+
+Los cinco requisitos funcionales cuentan con
+evidencia de pruebas aprobadas para los
+escenarios definidos en la matriz.
+
+La aprobación de las pruebas no garantiza
+la ausencia de defectos en escenarios que
+no hayan sido considerados.
