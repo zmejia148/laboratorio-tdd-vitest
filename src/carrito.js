@@ -16,21 +16,19 @@ export class Carrito {
   }
 
   calcularSubtotal() {
-    let subtotal = 0;
-
-    for (const producto of this.#productos) {
-      subtotal += producto.precio * producto.cantidad;
-    }
-
-    return subtotal;
+    return this.#productos.reduce(
+      (subtotal, producto) =>
+        subtotal + producto.precio * producto.cantidad,
+      0
+    );
   }
 
   calcularTotal(descuento = 0) {
     const subtotal = this.calcularSubtotal();
     const valorDescuento = subtotal * (descuento / 100);
-    const total = subtotal - valorDescuento;
 
-    return total;
+    return subtotal - valorDescuento;
   }
 
 }
+
