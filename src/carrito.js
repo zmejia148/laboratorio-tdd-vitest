@@ -30,7 +30,7 @@ export class Carrito {
     return subtotal - valorDescuento;
   }
 
-  actualizarCantidad(id, cantidad) {
+  #buscarIndiceProducto(id) {
     const indice = this.#productos.findIndex(
       producto => producto.id === id
     );
@@ -38,20 +38,21 @@ export class Carrito {
     if (indice === -1) {
       throw new Error('Producto no encontrado');
     }
+
+    return indice;
+  }
+
+  actualizarCantidad(id, cantidad) {
+    const indice = this.#buscarIndiceProducto(id);
 
     this.#productos[indice].cantidad = cantidad;
   }
 
   eliminarProducto(id) {
-    const indice = this.#productos.findIndex(
-      producto => producto.id === id
-    );
-
-    if (indice === -1) {
-      throw new Error('Producto no encontrado');
-    }
+    const indice = this.#buscarIndiceProducto(id);
 
     this.#productos.splice(indice, 1);
   }
 
 }
+
