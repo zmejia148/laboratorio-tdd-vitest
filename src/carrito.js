@@ -9,12 +9,16 @@ export class Carrito {
 
   // Métodos privados de validación
 
-  #validarPrecio(precio) {
-    if (!Number.isFinite(precio)) {
+  #validarNumeroFinito(valor, campo) {
+    if (!Number.isFinite(valor)) {
       throw new TypeError(
-        'El precio debe ser un número finito'
+        `${campo} debe ser un número finito`
       );
     }
+  }
+
+  #validarPrecio(precio) {
+    this.#validarNumeroFinito(precio, 'El precio');
 
     if (precio < 0) {
       throw new RangeError(
@@ -24,11 +28,7 @@ export class Carrito {
   }
 
   #validarCantidad(cantidad) {
-    if (!Number.isFinite(cantidad)) {
-      throw new TypeError(
-        'La cantidad debe ser un número finito'
-      );
-    }
+    this.#validarNumeroFinito(cantidad, 'La cantidad');
 
     if (!Number.isInteger(cantidad) || cantidad <= 0) {
       throw new RangeError(
@@ -38,11 +38,7 @@ export class Carrito {
   }
 
   #validarDescuento(descuento) {
-    if (!Number.isFinite(descuento)) {
-      throw new TypeError(
-        'El descuento debe ser un número finito'
-      );
-    }
+    this.#validarNumeroFinito(descuento, 'El descuento');
 
     if (descuento < 0 || descuento > 100) {
       throw new RangeError(
