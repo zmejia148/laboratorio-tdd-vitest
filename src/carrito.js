@@ -6,7 +6,7 @@ export class Carrito {
   }
 
   agregarProducto(producto) {
-    // Funcionalidad pendiente de implementación.
+    this.productos.push(producto);
   }
 
   obtenerProductos() {
