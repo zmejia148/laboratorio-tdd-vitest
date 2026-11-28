@@ -15,4 +15,12 @@ export class Carrito {
     return this.#productos;
   }
 
+  calcularSubtotal() {
+    // Funcionalidad pendiente de implementación.
+  }
+
+  calcularTotal(descuento = 0) {
+    // Funcionalidad pendiente de implementación.
+  }
+
 }
