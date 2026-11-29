@@ -13,30 +13,14 @@
 
 ## 1. Descripción del proyecto
 
-Este proyecto implementa un carrito de compras
-mediante JavaScript, aplicando la metodología
-Test-Driven Development (TDD).
-
-El desarrollo se realizó de manera incremental
-mediante ciclos RED-GREEN-REFACTOR, utilizando
-Vitest para automatizar las pruebas unitarias,
-V8 para medir la cobertura de código y
-GitHub Actions para configurar la integración
-continua.
-
-El proyecto busca garantizar el cumplimiento
-de los requisitos funcionales en los escenarios
-evaluados y promover buenas prácticas de
-desarrollo, mantenibilidad y calidad de software.
+Este proyecto implementa un carrito de compras mediante JavaScript, aplicando la metodología Test-Driven Development (TDD).El desarrollo se realizó de manera incremental mediante ciclos RED-GREEN-REFACTOR, utilizando Vitest para automatizar las pruebas unitarias, V8 para medir la cobertura de código y GitHub Actions para configurar la integración continua.
+El proyecto busca garantizar el cumplimiento de los requisitos funcionales en los escenarios evaluados y promover buenas prácticas de desarrollo, mantenibilidad y calidad de software.
 
 ## 2. Objetivos
 
 ### Objetivo general
 
-Desarrollar un carrito de compras mediante
-la metodología TDD, aplicando pruebas
-automatizadas, refactorización, análisis
-de cobertura e integración continua.
+Desarrollar un carrito de compras mediante la metodología TDD, aplicando pruebas automatizadas, refactorización, análisis de cobertura e integración continua.
 
 ### Objetivos específicos
 
@@ -142,9 +126,7 @@ de cobertura e integración continua.
     |-- vitest.config.js
     |-- README.md
 
-Las carpetas node_modules/ y coverage/ se
-generan automáticamente y están excluidas
-del control de versiones.
+Las carpetas node_modules/ y coverage/ se generan automáticamente y están excluidas del control de versiones.
 
 ## 7. Instalación y ejecución
 
@@ -165,8 +147,7 @@ del control de versiones.
 
     npm ci
 
-Este comando instala las dependencias utilizando
-las versiones registradas en package-lock.json.
+Este comando instala las dependencias utilizando las versiones registradas en package-lock.json.
 
 ### 7.4. Ejecutar las pruebas
 
@@ -243,12 +224,7 @@ Se completaron cuatro ciclos TDD.
 | 3 | Actualizar y eliminar | 7/10 | 10/10 | 10/10 |
 | 4 | Validaciones de entradas | 13/24 | 24/24 | 24/24 |
 
-Los valores representan pruebas aprobadas
-respecto al total de pruebas ejecutadas.
-
-Posteriormente se incorporaron seis casos
-adicionales para mejorar la cobertura,
-alcanzando 30 pruebas automatizadas.
+Los valores representan pruebas aprobadas respecto al total de pruebas ejecutadas. Posteriormente se incorporaron seis casos adicionales para mejorar la cobertura, alcanzando 30 pruebas automatizadas. 
 
 Consultar la documentación completa en:
 
@@ -256,9 +232,7 @@ Consultar la documentación completa en:
 
 ## 10. Diseño y trazabilidad de pruebas
 
-Se diseñaron casos normales, negativos y
-de frontera asociados a los cinco requisitos
-funcionales.
+Se diseñaron casos normales, negativos y de frontera asociados a los cinco requisitos funcionales.
 
 | Requisito | Casos asociados |
 | RF-01 | CP-01, CP-02, CP-03, CP-28, CP-30 |
@@ -283,13 +257,7 @@ Consultar:
 
 ## 12. Análisis de cobertura
 
-La cobertura inicial identificó una línea
-no ejecutada relacionada con las validaciones.
-
-Se incorporaron seis pruebas adicionales
-para evaluar cantidades no numéricas,
-valores no finitos, casos de frontera y
-conservación del estado del carrito.
+La cobertura inicial identificó una línea no ejecutada relacionada con las validaciones. Se incorporaron seis pruebas adicionales para evaluar cantidades no numéricas, valores no finitos, casos de frontera y conservación del estado del carrito.
 
 | Indicador | Inicial | Final | Umbral mínimo |
 | Sentencias | 96.96 % | 100 % | 95 % |
@@ -297,8 +265,7 @@ conservación del estado del carrito.
 | Funciones | 100 % | 100 % | 95 % |
 | Líneas | 96.96 % | 100 % | 95 % |
 
-La refactorización final mantuvo las 30 pruebas
-aprobadas y el 100 % de cobertura.
+La refactorización final mantuvo las 30 pruebas aprobadas y el 100 % de cobertura.
 
 Consultar:
 
@@ -306,11 +273,7 @@ Consultar:
 
 ## 13. Arquitectura y buenas prácticas
 
-La clase Carrito encapsula las operaciones
-y reglas de validación del sistema.
-
-Se utilizaron métodos privados para centralizar
-las validaciones y la búsqueda de productos.
+La clase Carrito encapsula las operaciones y reglas de validación del sistema. Se utilizaron métodos privados para centralizar las validaciones y la búsqueda de productos.
 
 Principales prácticas aplicadas:
 
@@ -343,22 +306,40 @@ Las etapas configuradas son:
 5. Evaluar la cobertura y los umbrales mínimos.
 6. Guardar el reporte como artefacto.
 
-Se estableció un umbral mínimo de cobertura
-del 95 % para sentencias, ramas, funciones
-y líneas.
+Se estableció un umbral mínimo de cobertura del 95 % para sentencias, ramas, funciones y líneas. La verificación local de estos comandos se completó satisfactoriamente.
 
-La verificación local de estos comandos
-se completó satisfactoriamente.
 
-Estado de ejecución remota: pendiente de
-verificación en GitHub Actions.
+### Resultados de integración continua
+
+La primera ejecución de GitHub Actions se completó exitosamente el 28 de noviembre de 2026.
+
+| Indicador | Resultado |
+| Ejecución | #1 |
+| Rama | main |
+| Commit | d9cc88e |
+| Evento | push |
+| Estado | Exitoso |
+| Pruebas aprobadas | 30 de 30 |
+| Pruebas fallidas | 0 |
+| Cobertura de sentencias | 100 % |
+| Cobertura de ramas | 100 % |
+| Cobertura de funciones | 100 % |
+| Cobertura de líneas | 100 % |
+| Duración del workflow | 15 segundos |
+| Duración del trabajo | 12 segundos |
+| Duración con cobertura | 187 ms |
+| Artefacto generado | reporte-cobertura |
+
+Los resultados confirman que el proyecto puede ejecutarse correctamente tanto en Windows como en el entorno Ubuntu de GitHub Actions. Se presentó una advertencia relacionada con la obsolescencia del entorno Node.js 20 utilizado originalmente por las acciones de GitHub en su versión v4.
+
+Esta advertencia no impidió la ejecución exitosa del workflow.
+
+[Consultar ejecución de GitHub Actions](https://github.com/zmejia148/laboratorio-tdd-vitest/actions/runs/46201760151)
+
 
 ## 15. Evidencias
 
-La carpeta evidencias/ contiene los resultados
-de las etapas RED, GREEN y REFACTOR, así como
-las mediciones de cobertura y verificaciones
-de regresión.
+La carpeta evidencias/ contiene los resultados de las etapas RED, GREEN y REFACTOR, así como las mediciones de cobertura y verificaciones de regresión.
 
 Evidencias principales:
 
@@ -368,16 +349,13 @@ Evidencias principales:
 - [Resumen JSON](evidencias/cobertura-final.json)
 - [Verificación de umbrales](evidencias/verificacion-umbrales.txt)
 
-El historial de Git permite comprobar
-la evolución incremental del proyecto.
+El historial de Git permite comprobar la evolución incremental del proyecto.
 
 ## 16. Limitaciones y mejoras futuras
 
-El 100 % de cobertura no garantiza que el
-software esté libre de defectos.
+El 100 % de cobertura no garantiza que el software esté libre de defectos.
 
-Se identificaron las siguientes oportunidades
-de mejora:
+Se identificaron las siguientes oportunidades de mejora:
 
 - Validar nombres e identificadores.
 - Definir una política para IDs duplicados.
@@ -394,24 +372,8 @@ de mejora:
 
 ## 17. Conclusiones
 
-La aplicación de TDD permitió desarrollar
-las funcionalidades del carrito de manera
-incremental, detectando defectos desde
-las primeras etapas del desarrollo.
-
-Las pruebas automatizadas proporcionaron
-evidencia para verificar los requisitos
-y realizar refactorizaciones con mayor
-confianza.
-
-El análisis de cobertura permitió identificar
-escenarios pendientes y ampliar las pruebas
-hasta alcanzar el 100 % en los cuatro
-indicadores evaluados.
-
-La integración continua configurada permitirá
-automatizar las verificaciones ante futuros
-cambios del código.
+La aplicación de TDD permitió desarrollar las funcionalidades del carrito de manera incremental, detectando defectos desde las primeras etapas del desarrollo. Las pruebas automatizadas proporcionaron evidencia para verificar los requisitos y realizar refactorizaciones con mayor confianza. El análisis de cobertura permitió identificar escenarios pendientes y ampliar las pruebas hasta alcanzar el 100 % en los cuatro indicadores evaluados.
+La integración continua configurada permitirá automatizar las verificaciones ante futuros cambios del código.
 
 ## 18. Referencias técnicas
 
@@ -426,5 +388,4 @@ Zaida Mejía.
 
 Universidad Politécnica Salesiana.
 
-Proyecto académico de la asignatura
-Verificación y Validación de Software.
+Proyecto académico de la asignatura Verificación y Validación de Software.
